@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Çelik Palet daveti">
+<meta property="og:description" content="Arkadaşın seni tank savaşına çağırıyor. Dokun, oyunu aç, katıl.">
+<title>Çelik Palet daveti</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:#14181c;color:#e8ecef;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:100%;max-width:26rem}
+h1{margin:0 0 8px;font-size:1.75rem;line-height:1.2;color:#f5a623}
+p{margin:0 0 16px}
+.code{display:block;margin:0 0 20px;padding:14px;border:1px solid #3a444d;background:#1c2228;text-align:center;font:700 2rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;user-select:all}
+a.b{display:block;padding:14px;margin:0 0 10px;text-align:center;text-decoration:none;font-weight:700;color:#e8ecef;border:1px solid #4a5661}
+a.main{background:#f5a623;border-color:#f5a623;color:#14181c;font-size:1.125rem}
+a:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+small{color:#a9b4bd}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div id="ok" hidden>
+<h1 id="title"></h1>
+<p id="text"></p>
+<strong class="code" id="code"></strong>
+<a class="b main" id="open" href="#">Oyunu aç ve katıl</a>
+</div>
+<div id="bad"><h1>Çelik Palet</h1><p id="badtext">Bu davet linki eksik. Arkadaşından linki yeniden göndermesini iste.</p></div>
+<p>Oyun yüklü değil mi? Yükle, sonra bu linke bir kez daha dokun.</p>
+<a class="b" id="ios" href="https://apps.apple.com/app/id6850817539">App Store'dan yükle</a>
+<a class="b" id="android" href="https://play.google.com/store/apps/details?id=com.sedome.celikpalet.game">Google Play'den yükle</a>
+<small>Online oyun şimdilik Türkiye'de açıktır. 13 yaş ve üzeri içindir.</small>
+</main>
+<script>
+var m=/^#([to])=([A-HJ-NP-Z2-9]{6})$/.exec(location.hash.toUpperCase().replace(/^#([TO])=/,function(_,k){return '#'+k.toLowerCase()+'='}));
+var $=function(i){return document.getElementById(i)};
+if(m){
+  var team=m[1]==='t';
+  $('title').textContent=team?'Tim daveti':'Maç daveti';
+  $('text').textContent=team?'Arkadaşın seni timine çağırıyor. Oyunda onaylarsan tim arkadaşı olursunuz.':'Arkadaşın seni odasına çağırıyor. Oyunda onaylarsan maça katılırsın.';
+  $('code').textContent=m[2];
+  $('open').href='celikpalet://davet?'+m[1]+'='+m[2];
+  $('ok').hidden=false;$('bad').hidden=true;
+}
+var ua=navigator.userAgent;
+if(/Android/.test(ua))$('ios').hidden=true;
+else if(/iPhone|iPad/.test(ua))$('android').hidden=true;
+</script>
+</body>
+</html>
